@@ -261,9 +261,7 @@ Open a pull request from a feature branch and link any related issue. Give the c
 
 ## Change Log
 
-### Unreleased
-
-Initial Go SDK for the AAS V3.2 metamodel, with environment and API payload types, verification, and JSON and XML serialization.
+See [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
 
 [aas-core-meta]: https://github.com/eclipse-aascw/aas-core-meta
 [aas-core-codegen]: https://github.com/eclipse-aascw/aas-core-codegen
