@@ -20,7 +20,7 @@ A Go SDK for creating, validating, and serializing Asset Administration Shell (A
 
 ### Install the SDK
 
-Use Go 1.19 or later. Once the SDK is published, fetch the model types from your application's Go module.
+Use Go 1.26 or later. Once the SDK is published, fetch the model types from your application's Go module.
 
 ```sh
 go get github.com/eclipse-aascw/aas-core3.2-golang/types
@@ -251,9 +251,31 @@ Open an [issue][issues] to report a bug or propose a change. For a bug, include 
 
 The SDK is generated from the metamodel in [aas-core-meta][aas-core-meta] using [aas-core-codegen][aas-core-codegen]. Changes to model definitions belong in the metamodel. Changes to how Go code is emitted belong in the generator.
 
-### Test Data
+To regenerate the SDK, use Python 3.12 in a virtual environment and Go 1.26 or later for `goimports`. From the repository root, run these commands.
 
-The shared JSON and XML fixtures in [`testdata/`](testdata/) come from [aas-core-testdatagen][aas-core-testdatagen].
+```sh
+python -m pip install -r _dev_scripts/requirements.txt
+python _dev_scripts/regenerate.py code
+```
+
+The script fetches the pinned V3.2 metamodel, generates the SDK with the pinned codegen version, and formats the result with a pinned `goimports`. Use `code --output-dir <directory>` to inspect the generated files separately.
+
+### Test Data and Recording
+
+The shared JSON and XML fixtures in [`testdata/`](testdata/) come from [aas-core-testdatagen][aas-core-testdatagen]. To reproduce the complete test data, download the pinned V3.2 fixture release into a new directory and record the Go-specific expected outputs there.
+
+```sh
+python _dev_scripts/regenerate.py fixtures --output-dir ../aas-go-testdata
+python _dev_scripts/regenerate.py record --test-data-dir ../aas-go-testdata
+```
+
+Review the recorded error messages and traversal results before bringing the refreshed data into the repository. To run the tests against the checked-in fixtures in PowerShell, use the commands below. Set the same environment variables with `export` in a POSIX shell.
+
+```powershell
+$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR = "$PWD/testdata"
+$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE = '0'
+go test ./...
+```
 
 ### Pull Requests
 
