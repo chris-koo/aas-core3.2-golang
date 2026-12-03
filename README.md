@@ -260,6 +260,28 @@ python _dev_scripts/regenerate.py code
 
 The script fetches the pinned V3.2 metamodel, generates the SDK with the pinned codegen version, and formats the result with a pinned `goimports`. Use `code --output-dir <directory>` to inspect the generated files separately.
 
+### Running the Tests
+
+Run the tests from the root of a repository checkout. The tests require the path to `testdata`. With recording mode set to `0`, they compare their results with the checked-in expected outputs.
+
+In PowerShell, run these commands.
+
+```powershell
+$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR = "$PWD/testdata"
+$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE = '0'
+go test ./...
+```
+
+In a POSIX shell such as Bash, run these commands.
+
+```sh
+export GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR="$PWD/testdata"
+export GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE=0
+go test ./...
+```
+
+Use [recording mode](#test-data-and-recording) when you need to update the expected outputs.
+
 ### Test Data and Recording
 
 The shared JSON and XML fixtures in [`testdata/`](testdata/) come from [aas-core-testdatagen][aas-core-testdatagen]. To reproduce the complete test data, download the pinned V3.2 fixture release into a new directory and record the Go-specific expected outputs there.
@@ -269,15 +291,7 @@ python _dev_scripts/regenerate.py fixtures --output-dir ../aas-go-testdata
 python _dev_scripts/regenerate.py record --test-data-dir ../aas-go-testdata
 ```
 
-Review the recorded error messages and traversal results before bringing the refreshed data into the repository. Keep `testdata/go.mod` when updating the checked-in fixtures so they stay out of SDK module downloads.
-
-To run the tests against the checked-in fixtures in PowerShell, use the commands below. Set the same environment variables with `export` in a POSIX shell.
-
-```powershell
-$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR = "$PWD/testdata"
-$env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE = '0'
-go test ./...
-```
+The `record` command enables recording mode and writes expected outputs to the supplied directory. Review the recorded error messages and traversal results before bringing the refreshed data into the repository. Keep `testdata/go.mod` when updating the checked-in fixtures so they stay out of SDK module downloads.
 
 ### Pull Requests
 

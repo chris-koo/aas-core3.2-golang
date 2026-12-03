@@ -31,9 +31,9 @@ code is generated. Instead:
   belong in [aas-core-meta](https://github.com/eclipse-aascw/aas-core-meta).
 * Changes to how Go code is emitted belong in
   [aas-core-codegen](https://github.com/eclipse-aascw/aas-core-codegen).
-* Hand-written implementations that the generator inserts into the Go code
-  live in [`_dev_scripts/codegen/snippets/`](_dev_scripts/codegen/snippets/).
-  Edit them there, regenerate the code and commit both.
+* The [`repo_url.txt`](_dev_scripts/codegen/snippets/repo_url.txt) snippet
+  supplies the Go module import path. Follow the [SDK generation
+  instructions](README.md#sdk-code-generation) to regenerate the code.
 
 If you are unsure where a change belongs, open an issue first.
 
@@ -55,12 +55,16 @@ variable. Set it to the `testdata/` directory of your checkout:
 
 ```bash
 export GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR="$PWD/testdata"
+export GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE=0
 ```
 
 Then run the same checks as CI:
 
 ```bash
-gofmt -l -s $(go list -f '{{.Dir}}' ./...)
+package_dirs=$(go list -f '{{.Dir}}' ./...)
+while IFS= read -r dir; do
+  gofmt -l "$dir"
+done <<< "$package_dirs"
 go vet ./...
 go test ./...
 ```
