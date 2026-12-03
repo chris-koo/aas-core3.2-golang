@@ -15,15 +15,30 @@ permissions:
 
 jobs:
   test:
-    name: Go tests
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Go tests
+            go_version: ''
+            go_version_file: go.mod
+            publish_coverage: true
+          - name: Go tests (stable)
+            go_version: stable
+            go_version_file: ''
+            publish_coverage: false
+    env:
+      GOTOOLCHAIN: local
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: go.mod
+          go-version: ${{ matrix.go_version }}
+          go-version-file: ${{ matrix.go_version_file }}
           cache: false
 
       - name: Check Go formatting
@@ -48,6 +63,7 @@ jobs:
         run: go test -covermode atomic -coverpkg=./... -coverprofile="$RUNNER_TEMP/go-coverage.out" ./...
 
       - name: Upload Go coverage
+        if: matrix.publish_coverage
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: go-coverage
@@ -55,9 +71,11 @@ jobs:
           if-no-files-found: error
 
       - name: Install goveralls
+        if: matrix.publish_coverage
         run: go install github.com/mattn/goveralls@v0.0.12
 
       - name: Send coverage to Coveralls
+        if: matrix.publish_coverage
         env:
           COVERALLS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: goveralls -coverprofile="$RUNNER_TEMP/go-coverage.out" -service=github
