@@ -269,7 +269,9 @@ python _dev_scripts/regenerate.py fixtures --output-dir ../aas-go-testdata
 python _dev_scripts/regenerate.py record --test-data-dir ../aas-go-testdata
 ```
 
-Review the recorded error messages and traversal results before bringing the refreshed data into the repository. To run the tests against the checked-in fixtures in PowerShell, use the commands below. Set the same environment variables with `export` in a POSIX shell.
+Review the recorded error messages and traversal results before bringing the refreshed data into the repository. Keep `testdata/go.mod` when updating the checked-in fixtures so they stay out of SDK module downloads.
+
+To run the tests against the checked-in fixtures in PowerShell, use the commands below. Set the same environment variables with `export` in a POSIX shell.
 
 ```powershell
 $env:GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR = "$PWD/testdata"

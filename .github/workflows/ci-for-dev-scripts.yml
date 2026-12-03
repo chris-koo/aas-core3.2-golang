@@ -50,4 +50,5 @@ jobs:
           fixtures="$RUNNER_TEMP/regenerated-testdata"
           python _dev_scripts/regenerate.py fixtures --output-dir "$fixtures"
           python _dev_scripts/regenerate.py record --test-data-dir "$fixtures"
-          diff -qr testdata "$fixtures"
+          # Skip the module marker that keeps fixtures out of SDK downloads.
+          diff -qr --exclude=go.mod testdata "$fixtures"
