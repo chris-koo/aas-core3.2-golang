@@ -192,7 +192,9 @@ result.SetResult([]types.JsonObject{
 })
 ```
 
-Pass the result to `jsonization.ToJsonable` to prepare a JSON response, or to `xmlization.Marshal` for XML. In XML, [`xmlrpc`][pkg-xmlrpc] provides the encoding for JSON-valued fields. It represents object entries as `<member>` elements and uses value elements such as `<string>`, `<double>`, `<array>`, and `<struct>`. JSON null uses `<nil/>`.
+For an IDTA ValueOnly HTTP response, convert the result with `jsonization.ToJsonable`, encode it with `encoding/json`, and send it as `application/json`. [IDTA Part 2][idta-api-value-only]
+
+For integrations that explicitly agree to use the AAS Core Works XML-RPC convention, `xmlization.Marshal` can also serialize the result as XML. [`xmlrpc`][pkg-xmlrpc] represents object entries as `<member>` elements and uses value elements such as `<string>`, `<double>`, `<array>`, and `<struct>`. JSON null uses `<nil/>`.
 
 ### Enhancing
 
@@ -307,6 +309,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
 [aas-core-codegen]: https://github.com/eclipse-aascw/aas-core-codegen
 [aas-core-testdatagen]: https://github.com/eclipse-aascw/aas-core-testdatagen
 [eclipse-aas-core-works]: https://projects.eclipse.org/projects/dt.aascw
+[idta-api-value-only]: https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2/specification/interfaces-operation-parameters.html#enumeration-content
 [issues]: https://github.com/eclipse-aascw/aas-core3.2-golang/issues
 [pkg-types]: https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang/types
 [pkg-constants]: https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang/constants
