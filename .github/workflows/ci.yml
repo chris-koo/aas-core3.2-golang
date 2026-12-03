@@ -31,9 +31,12 @@ jobs:
         run: |
           # Use Go package directories to leave _dev_scripts/ outside the check.
           package_dirs=$(go list -f '{{.Dir}}' ./...)
-          while IFS= read -r dir; do
-            gofmt -l -s "$dir"
-          done <<< "$package_dirs"
+          mapfile -t dirs <<< "$package_dirs"
+          unformatted=$(gofmt -l "${dirs[@]}")
+          if [[ -n "$unformatted" ]]; then
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
 
       - name: Vet Go packages
         run: go vet ./...
