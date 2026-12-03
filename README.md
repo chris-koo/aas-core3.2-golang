@@ -8,6 +8,8 @@ SPDX-License-Identifier: MIT
 
 A Go SDK for creating, validating, and serializing Asset Administration Shell (AAS) V3.2 models and API payloads. The SDK is generated from the [AAS V3.2 metamodel][aas-core-meta].
 
+This SDK is part of [Eclipse AAS Core Works][eclipse-aas-core-works].
+
 [Getting Started](#getting-started) · [API](#api) · [Design Decisions](#design-decisions) · [Contributing Guide](#contributing-guide) · [Change Log](#change-log)
 
 ## What's new in V3.2
@@ -304,6 +306,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
 [aas-core-meta]: https://github.com/eclipse-aascw/aas-core-meta
 [aas-core-codegen]: https://github.com/eclipse-aascw/aas-core-codegen
 [aas-core-testdatagen]: https://github.com/eclipse-aascw/aas-core-testdatagen
+[eclipse-aas-core-works]: https://projects.eclipse.org/projects/dt.aascw
 [issues]: https://github.com/eclipse-aascw/aas-core3.2-golang/issues
 [pkg-types]: https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang/types
 [pkg-constants]: https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang/constants
